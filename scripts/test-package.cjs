@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const { render } = require('../index.cjs');
+const resume = require('../resume.json');
+const output = render(resume);
+assert.match(output, /<!DOCTYPE html>/i);
+assert.match(output, /<style>[\s\S]+<\/style>/);
+assert.doesNotMatch(output, /Error Rendering Resume/);
+const hostile = '</title><script>alert(1)</script>';
+const escaped = render({ ...resume, basics: { ...resume.basics, name: hostile } });
+assert.doesNotMatch(escaped, /<script>alert\(1\)<\/script>/);
+assert.match(escaped, /&lt;\/title&gt;/);
+assert.doesNotMatch(escaped, /Error Rendering Resume/);
+console.log('Packaged theme rendered successfully and escaped HTML metadata.');

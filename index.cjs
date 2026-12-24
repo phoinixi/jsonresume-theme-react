@@ -26,6 +26,11 @@ function loadCss() {
   }
 }
 
+function escapeHtml(value) {
+  const replacements = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(value).replace(/[&<>"']/g, char => replacements[char]);
+}
+
 function render(resume) {
   // Load the built module, named index.cjs
   const modulePath = path.join(__dirname, 'dist/index.cjs');
@@ -46,11 +51,11 @@ function render(resume) {
     const html = getResumeHtml(resume, language);
 
     return `<!DOCTYPE html>
-      <html lang="${language}">
+      <html lang="${escapeHtml(language)}">
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>${resume.basics?.name || 'Resume'}</title>
+        <title>${escapeHtml(resume.basics?.name || 'Resume')}</title>
         <style>${loadCss()}</style>
       </head>
       <body>
@@ -61,17 +66,17 @@ function render(resume) {
     console.error('Error rendering resume:', error);
 
     return `<!DOCTYPE html>
-    <html lang="${language}">
+    <html lang="${escapeHtml(language)}">
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>${resume.basics?.name || 'Resume'}</title>
+      <title>${escapeHtml(resume.basics?.name || 'Resume')}</title>
       <style>${loadCss()}</style>
     </head>
     <body>
       <div id="root">
         <h1>Error Rendering Resume</h1>
-        <p>There was an error rendering your resume: ${error.message}</p>
+        <p>There was an error rendering your resume: ${escapeHtml(error.message)}</p>
         <p>Check that the theme was built correctly ('npm run build') and the resume.json is valid.</p>
       </div>
     </body>

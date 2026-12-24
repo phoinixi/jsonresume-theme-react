@@ -66,3 +66,7 @@ If you add new features or make significant changes, please update the README.md
 Project maintainers will handle version updates and releases.
 
 Thank you for your contributions!
+
+## Releasing
+
+After the intended version is committed to `main` and its checks pass, run the CI workflow manually from GitHub Actions with `release_version` set to the exact version in `package.json`. The release job rechecks the build and audit before publishing to npm through OIDC and creating a GitHub release. Normal commits do not publish packages.
